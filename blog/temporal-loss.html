@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GaussianTalker 프레임 간 떨림을 줄이기 위한 temporal loss 설계 | 정인하</title>
+<meta name="description" content="SyncNet loss를 추가한 뒤 심해진 프레임 간 떨림을 줄이기 위해 temporal loss를 설계한 과정">
+<meta property="og:title" content="GaussianTalker 프레임 간 떨림을 줄이기 위한 temporal loss 설계 | 정인하">
+<meta property="og:description" content="SyncNet loss를 추가한 뒤 심해진 프레임 간 떨림을 줄이기 위해 temporal loss를 설계한 과정">
+<link rel="icon" href="/assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><a href="/">정인하</a><a href="/#projects">프로젝트</a><a href="/projects/aisp2026.html">논문</a><a href="/blog/">블로그</a><a href="/cv.html">CV</a></header>
+<main>
+<section class="lead"><h1>GaussianTalker 프레임 간 떨림을 줄이기 위한 temporal loss 설계</h1><p class="meta">2026.12.23</p><p><a href="/projects/aisp2026.html">논문 소개</a> · <a href="https://github.com/jelsk/GaussianTalker/tree/paper-aisp2026">코드(재구현)</a></p></section><section><h2>Overview</h2>
+<ul>
+<li>GaussianTalker에 SyncNet loss를 추가한 뒤 입 주변이 프레임마다 떨리는 현상이 심해짐
+</li>
+<li>말할 때 필요한 입 움직임은 유지하면서 떨림만 줄일 수 있는 loss를 설계
+</li>
+<li>최종 방식은 AISP 2026 논문에 사용함
+</li></ul>
+</section><section><h2>진행 내용</h2>
+<h3>문제 확인</h3>
+<p>입술 영역의 Gaussian이 인접 프레임 사이에서 얼마나 변하는지 측정함 (Obama 영상 1개, 논문 이전의 예비 실험)</p>
+<div class="scroll"><table class="n"><thead><tr><th>항목</th><th>baseline</th><th>SyncNet loss 추가</th></tr></thead><tbody><tr><td>position</td><td>0.053</td><td>0.085</td></tr><tr><td>rotation</td><td>0.047</td><td>0.112</td></tr><tr><td>opacity</td><td>0.081</td><td>0.118</td></tr><tr><td>color(SH)</td><td>0.145</td><td>0.237</td></tr></tbody></table></div>
+<ul>
+<li>모든 항목이 증가했고, rotation이 약 2.4배로 가장 크게 증가
+</li>
+<li>단, 이 값에는 떨림뿐 아니라 정상적인 입 움직임도 포함됨
+<ul>
+<li>변화량 자체를 줄이는 loss를 쓰면 입 움직임도 같이 줄어들 수 있다고 판단
+</li></ul>
+</li></ul>
+<h3>시도한 방법</h3>
+<ol>
+<li>Gaussian 변화량의 acceleration 줄이기
+<ul>
+<li>변화량이 아니라 변화량이 급격하게 바뀌는 정도를 줄임
+</li>
+<li>GT와 비교하지 않기 때문에 빠른 입 움직임과 떨림을 완전히 구분하지 못함
+</li></ul>
+</li>
+<li>GT optical flow와 똑같이 맞추기
+<ul>
+<li>RAFT로 구한 GT의 optical flow를 정답으로 사용
+</li>
+<li>position은 안정됐지만 scale과 opacity의 변화가 커짐. optical flow로는 주로 position만 학습되기 때문
+</li></ul>
+</li>
+<li>GT보다 많이 움직인 만큼만 penalty 주기
+<ul>
+<li>GT와 똑같이 맞추는 대신, 생성한 프레임의 변화량이 GT의 변화량보다 클 때만 penalty를 줌
+</li>
+<li>GT보다 적게 움직인 경우에는 penalty 없음
+</li></ul>
+</li>
+<li>3번을 optical flow 대신 픽셀 변화량에 적용
+<ul>
+<li>position, rotation, scale, opacity, color 중 어떤 값이 변해도 렌더링된 픽셀에는 같이 반영됨
+</li>
+<li>→ 최종 방식으로 선택
+</li></ul>
+</li></ol>
+<h3>최종 loss</h3>
+<div class="scroll"><math display="block"><msub><mi>L</mi><mi>temp</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>M</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>M</mi></mrow></munder><mi>max</mi><mo>(</mo><mo>|</mo><mi>Δ</mi><msub><mi>I</mi><mi>pred</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo><mo>|</mo><mo>−</mo><mo>|</mo><mi>Δ</mi><msub><mi>I</mi><mi>gt</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo><mo>|</mo><mo>,</mo><mn>0</mn><mo>)</mo></math></div>
+<ul>
+<li>ΔI: 인접한 두 프레임의 픽셀 차이
+</li>
+<li>M: 얼굴 영역
+</li></ul>
+<p>GT 변화량이 0.10일 때</p>
+<div class="scroll"><table class="n"><thead><tr><th>생성 결과의 변화량</th><th>GT와 똑같이 맞추는 loss</th><th>L_temp</th></tr></thead><tbody><tr><td>0.04</td><td>0.06</td><td>0</td></tr><tr><td>0.10</td><td>0</td><td>0</td></tr><tr><td>0.25</td><td>0.15</td><td>0.15</td></tr></tbody></table></div>
+<pre><code>def temporal_loss(pred, gt, mask):
+    # pred, gt: [T, 3, H, W] / mask: [T, 1, H, W]
+    d_pred = (pred[1:] - pred[:-1]).norm(dim=1, keepdim=True)
+    d_gt = (gt[1:] - gt[:-1]).norm(dim=1, keepdim=True)
+    m = mask[:-1].float()  # 앞 프레임의 얼굴 영역
+    over = F.relu(d_pred - d_gt) * m
+    return (over.sum((1, 2, 3)) / m.sum((1, 2, 3)).clamp_min(1)).mean()</code></pre>
+</section><section><h2>결과</h2>
+<p>LoRA, SyncNet loss와 함께 적용한 결과 (Lieu, Macron, May, Obama 평균)</p>
+<div class="scroll"><table class="n"><thead><tr><th>지표</th><th>GaussianTalker</th><th>제안 방법</th></tr></thead><tbody><tr><td>TWE ×10⁻⁴ ↓</td><td>2.244</td><td><b>2.216</b></td></tr><tr><td>LSE-C ↑</td><td>5.787</td><td><b>6.050</b></td></tr><tr><td>PSNR ↑</td><td>31.738</td><td><b>31.857</b></td></tr></tbody></table></div>
+<ul>
+<li>SyncNet loss를 추가하면서도 TWE(프레임 간 떨림)는 baseline보다 약 1.2% 감소함. 감소 폭은 크지 않음
+</li>
+<li>LSE-C(음성-입술 동기화)는 증가했고, PSNR은 비슷한 수준을 유지함
+</li></ul>
+</section><section><h2>한계</h2>
+<ul>
+<li>GT보다 적게 움직이는 경우에는 penalty가 없어서, 입이 덜 움직이는 문제는 이 loss로 해결할 수 없음
+</li>
+<li>픽셀 기준이라 rotation과 opacity 같은 값의 변화가 서로 상쇄되면 loss에 반영되지 않을 수 있음
+</li>
+<li>L_temp만 제외한 실험이 논문에 없어서 이 loss만의 효과는 확인하지 못함
+</li></ul>
+</section><section><h2>다음 액션</h2>
+<ul>
+<li>L_temp만 제외하고 비교
+</li>
+<li>입이 움직인 크기를 같이 측정해서 움직임이 줄어들지 않았는지 확인
+</li></ul></section>
+</main>
+<footer>정인하 · <a href="https://github.com/jelsk">GitHub</a> · <a href="mailto:dlsgk731@catholic.ac.kr">dlsgk731@catholic.ac.kr</a></footer>
+</body>
+</html>

@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>얼굴 속성별 Gaussian 대응 실험 | 정인하</title>
-<meta name="description" content="음성, 눈, 시점 조건이 관련된 3D Gaussian을 직접 참조하도록 attention을 바꿔 본 실험입니다.">
+<meta name="description" content="음성, 눈, 시점 조건이 관련된 3D Gaussian을 직접 참조하도록 attention을 바꿔 본 실험">
 <meta property="og:title" content="얼굴 속성별 Gaussian 대응 실험 | 정인하">
-<meta property="og:description" content="음성, 눈, 시점 조건이 관련된 3D Gaussian을 직접 참조하도록 attention을 바꿔 본 실험입니다.">
+<meta property="og:description" content="음성, 눈, 시점 조건이 관련된 3D Gaussian을 직접 참조하도록 attention을 바꿔 본 실험">
 <link rel="icon" href="/assets/icon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header><a href="/">정인하</a><a href="/#projects">프로젝트</a><a href="/projects/aisp2026.html">논문</a><a href="/cv.html">CV</a></header>
+<header><a href="/">정인하</a><a href="/#projects">프로젝트</a><a href="/projects/aisp2026.html">논문</a><a href="/blog/">블로그</a><a href="/cv.html">CV</a></header>
 <main>
 <section class="lead"><h1>얼굴 속성별 Gaussian 대응 실험</h1>
 <p class="meta">가톨릭대학교 컴퓨터 비전 연구실 · 2026.06 ~ 2026.08</p>
-<p>음성, 눈, 시점 조건이 각각 관련된 3D Gaussian을 직접 참조하도록 GaussianTalker의 attention 구조를 바꿨습니다. 눈과 시점은 기존 모델처럼 움직였지만, 입술은 평균적인 움직임으로 수렴했습니다.</p>
+<p>음성, 눈, 시점 조건이 각각 관련된 3D Gaussian을 직접 참조하도록 GaussianTalker의 attention 구조를 변경함. 눈과 시점은 기존 모델처럼 움직였지만, 입술은 평균적인 움직임으로 수렴함</p>
 <p><a href="https://github.com/jelsk/GaussianTalker">코드</a></p></section>
-<section><h2>가설</h2><p>GaussianTalker는 기준 얼굴 하나에서 음성, 눈, 시점에 따른 변형을 함께 예측합니다. 상태별로 기준 Gaussian을 따로 만들고 각 조건이 직접 선택하게 하면, 조건과 얼굴 움직임의 대응을 더 명확하게 학습할 수 있다고 가정했습니다.</p></section>
-<section><h2>방법</h2><p>입술, 눈, 시점의 attention을 3개로 분리했습니다.</p>
+<section><h2>가설</h2><p>GaussianTalker는 기준 얼굴 하나에서 음성, 눈, 시점에 따른 변형을 함께 예측함. 상태별로 기준 Gaussian을 따로 만들고 각 조건이 직접 선택하게 하면, 조건과 얼굴 움직임의 대응을 더 명확하게 학습할 수 있다고 가정함</p></section>
+<section><h2>방법</h2><p>입술, 눈, 시점의 attention을 3개로 분리함</p>
 <div class="scroll"><table><thead><tr><th>구분</th><th>상태를 나눈 기준</th><th>상태 수</th></tr></thead><tbody><tr><td>입술</td><td>3DMM 입 모양을 K-means로 구분</td><td>7</td></tr><tr><td>눈</td><td>눈 감김 정도(AU45) 0.5와 0.99</td><td>3</td></tr><tr><td>시점</td><td>머리 회전을 K-means로 구분</td><td>4</td></tr></tbody></table></div></section>
 <section><h2>결과와 진단</h2>
-<p>입술은 음성에 맞는 상태를 명확하게 선택하지 못했습니다. Query 구조 변경, 입 벌림 손실, 입술 전용 출력층 등을 추가로 시도했지만 해결하지 못했습니다.</p>
-<p>학습된 음성 feature만으로 입술 상태 7개를 구분할 수 있는지 작은 분류기로 확인했습니다. 무작위로 나눈 검증 데이터에서 정확도는 31.0%, 영상의 마지막 20%에서는 28.5%였습니다. 무작위 선택(14.3%)보다 높지만, 상태를 정확하게 고르기에는 낮았습니다.</p></section>
-<section class="soft"><h2>한계</h2><ul><li>진단은 인물 1명의 영상에서만 진행했습니다.</li><li>기존 모델과 비교한 화질·동기화 수치가 없습니다.</li><li>마지막으로 시도한 구조의 코드는 남아 있지 않아 저장소에 없습니다.</li></ul></section>
+<p>입술은 음성에 맞는 상태를 명확하게 선택하지 못함. Query 구조 변경, 입 벌림 loss, 입술 전용 출력층 등을 추가로 시도했지만 해결하지 못함</p>
+<p>학습된 audio feature만으로 입술 상태 7개를 구분할 수 있는지 작은 MLP로 확인함. Top-1은 무작위로 나눈 검증 데이터에서 31.0%, 영상의 마지막 20%에서 28.5%. 무작위 선택(14.3%)보다 높지만 상태를 정확하게 고르기에는 낮음</p></section>
+<section class="soft"><h2>한계</h2><ul><li>진단은 인물 1명의 영상에서만 진행함</li><li>기존 모델과 비교한 화질·동기화 수치가 없음</li><li>마지막으로 시도한 구조의 코드는 남아 있지 않아 저장소에 없음</li></ul></section>
 </main>
 <footer>정인하 · <a href="https://github.com/jelsk">GitHub</a> · <a href="mailto:dlsgk731@catholic.ac.kr">dlsgk731@catholic.ac.kr</a></footer>
 </body>
