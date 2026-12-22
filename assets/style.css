@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#1d2225;--ink:#dbdae0;--mute:#b3a688;--line:#363d42;--soft:#23292d;--hot:#a3abe0;--main:#7c85c4}
+:root{color-scheme:light;--bg:#fff;--ink:#23282c;--mute:#7d6c4a;--line:#dfe1ec;--soft:#f3f4fb;--hot:#535da6;--main:#7c85c4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
@@ -16,7 +16,7 @@ main>section{padding-block:clamp(32px,4.5vw,60px)}
 main>section+section:not(.soft){border-top:1px solid var(--line)}
 main p,main li{max-width:720px}
 .soft{background:var(--soft)}
-.lead p{margin:14px 0 0}.lead h1{color:var(--hot)}
+.lead p{margin:14px 0 0}.lead h1{color:var(--main)}
 .meta{color:var(--mute);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px}
 .work{display:grid;grid-template-columns:190px 1fr;gap:4px 32px;padding-block:24px;border-top:1px solid var(--line)}
