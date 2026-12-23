@@ -1,0 +1,4 @@
+interface:
+  display_name: "기존 콘텐츠 관리"
+  short_description: "기존 글과 연구 성과를 갱신하고 연관 문서 및 이전 URL을 대조"
+  default_prompt: "$content-maintenance 스킬로 바뀐 연구 결과가 영향을 주는 문서와 링크를 확인해줘."

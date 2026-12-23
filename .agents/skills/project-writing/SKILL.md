@@ -5,14 +5,11 @@ description: "구현한 모델과 연구 프로젝트의 역할, 실험 조건 �
 
 # 프로젝트 작성
 
-저장소 루트의 AGENTS.md 기준 적용.
+먼저 기간, 목표, 본인이 맡은 구현, 협업 경계, 비교 기준과 공개 가능한 근거를 추출. 기여가 불분명하면 팀 성과와 확인된 개인 업무를 분리하고 필요한 확인만 남김.
 
-1. 공개 가능한 원자료에서 역할과 비교 기준을 확인하고 누락 항목 대조
-2. 기존 방식의 한계와 설계 변경을 연결하고 정량 표와 대표 Figure를 각각 해당 절에 배치
-3. 논문 branch와 후속 실험 branch, 공동 모듈 여부 확인 후 프로젝트 및 상세 링크 보고
+1. 운영 제약과 구현 선택은 [일반 프로젝트](../../templates/project.md), 연구 질문과 검증은 [연구 프로젝트](../../templates/research-project.md) 선택. 기존 프로젝트의 형식과 주소를 유지.
+2. 독자에게 중요한 실패 하나를 출발점으로 관찰 → 결정 → 구현 → 결과를 연결. 결과가 없는 목표 수치, 측정하지 않은 개선 폭은 성과로 쓰지 않음.
+3. 정량 결과는 [연구 검토](../research-review/SKILL.md)로 분모와 단위를 대조. 정성 그림은 해당 조건과 함께 설명. 시도별 기록은 별도 글과 상호 연결.
+4. [프로젝트 규칙](../../rules/project-rules.md)과 [연구별 연결](../../memory/project-history.md)을 대조. 공개 코드 및 README가 지원하는 범위와 실제 연구 범위가 다르면 결과 옆에 명시.
 
-## 참고 자료
-
-- [rules/project-rules.md](../../rules/project-rules.md)
-- [templates/project.md](../../templates/project.md)
-- [templates/research-project.md](../../templates/research-project.md)
+완료 시 대표 성과를 선택한 이유, 개인 기여, 검증한 조건, 한계, 상세 글과 구현 branch를 보고.

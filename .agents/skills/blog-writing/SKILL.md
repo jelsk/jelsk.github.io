@@ -5,15 +5,17 @@ description: "실험 기록, 개념 스터디 또는 논문 리뷰를 개조식 
 
 # 기술 블로그 작성
 
-저장소 루트의 AGENTS.md 기준 적용.
+## 소재와 양식
 
-1. 목적에 맞는 양식 하나를 고르고 명사형 제목과 핵심 판단을 먼저 정리
-2. 개념마다 문제에 해당하는 입력 예시를 붙이고 평가 조건과 결과를 분리
-3. 프로젝트 중복 부분을 줄이고 글 제목에 대응되는 결론 및 후속 실험 확인
+독자가 겪는 문제, 읽고 판단할 수 있어야 하는 것, 확보한 자료를 먼저 정리. 기존 글과 질문이 같으면 [기존 글 관리](../content-maintenance/SKILL.md)로 보완. 아래에서 목적에 맞는 한 가지를 선택.
 
-## 참고 자료
+- [스터디](../../templates/blog-study.md) — 입력 예시와 반례로 개념을 설명. 실험이 없으면 가상 예시임을 밝히고 수치 표를 생략.
+- [실험](../../templates/blog-experiment.md) — 관찰과 가설, 바꾼 변수와 고정 조건, 실패 후 다음 시도를 연결.
+- [논문 리뷰](../../templates/paper-review.md) — 논문 원문과 저자의 실험을 먼저 확인. 본인 실험이 없다면 적용 가설까지만 기술.
 
-- [rules/blog-rules.md](../../rules/blog-rules.md)
-- [templates/blog-study.md](../../templates/blog-study.md)
-- [templates/blog-experiment.md](../../templates/blog-experiment.md)
-- [templates/paper-review.md](../../templates/paper-review.md)
+## 작성과 완료
+
+1. 제목에 대상과 판단 기준을 담고 첫 단락에 문제와 확인한 범위를 씀. 독자가 모를 약어는 첫 입력 예시에서 풀어 설명.
+2. 실험 기록에서 관찰과 해석을 나누고 수치는 [연구 검토](../research-review/SKILL.md)로 대조. 누락된 조건은 임의로 채우지 않고 결론의 범위를 제한.
+3. [Blog 규칙](../../rules/blog-rules.md)에 따라 핵심 질문에 답하는 결론과 확인되지 않은 점을 구분. 시스템 전체 결과는 대표 프로젝트에 연결.
+4. 파일명·게시일·기존 URL과 역링크를 확인. 제목의 주장을 뒷받침하는 단락, 관련 프로젝트, 남은 질문을 보고.
