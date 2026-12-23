@@ -6,7 +6,7 @@
     <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle"><img src="{{ site.avatar | relative_url }}" width="112" height="112" alt="{{ site.title }} 프로필 사진"></a>
 
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    {% if site.tagline %}<p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>{% endif %}
   </header>
   <!-- .profile-wrapper -->
 

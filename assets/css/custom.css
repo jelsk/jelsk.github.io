@@ -8,3 +8,6 @@ table.n th:not(:first-child),table.n td:not(:first-child){text-align:right}
 figure{margin:1.75rem 0}figure svg{display:block;width:100%;height:auto}figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mute)}
 .row-item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:10px 0}.row-item>span{color:var(--mute);font-size:.92rem}.row-item h3{font-size:1.02rem;margin:0}.row-item p{margin:0}.row-item ul{margin:4px 0 0}
 @media(max-width:600px){.row-item{grid-template-columns:1fr;gap:0}}
+
+/* 이름이 단어 중간에서 줄바꿈되지 않게 함 */
+#sidebar .site-title { word-break: keep-all; font-size: 1.3rem; white-space: nowrap; }
