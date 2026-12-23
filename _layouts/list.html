@@ -3,5 +3,5 @@ layout: default
 ---
 <article class="px-1">
   <h1 class="dynamic-title">{{ page.title }}</h1>
-  {% if page.source == 'projects' %}{% include cards.html items=site.projects %}{% else %}{% include cards.html items=site.posts %}{% endif %}
+  {% if page.source == 'projects' %}{% include cards.html items=site.projects %}{% else %}{% assign posts = site.posts | reverse %}{% include cards.html items=posts %}{% endif %}
 </article>

@@ -1,6 +1,7 @@
 ---
 title: "GaussianTalker 프레임 간 떨림을 줄이기 위한 temporal loss 설계"
-date: 2026-12-23 00:20:00 +0900
+date: 2026-08-01 12:00:00 +0900
+period: "2026.08"
 description: "SyncNet loss를 추가한 뒤 심해진 프레임 간 떨림을 줄이기 위해 temporal loss를 설계한 과정"
 links:
   - {title: "논문 소개", url: "/projects/aisp2026.html"}

@@ -1,6 +1,7 @@
 ---
 title: "LatentSync: 모델이 음성을 듣지 않고 입 모양을 맞히는 문제"
-date: 2026-12-23 16:40:00 +0900
+date: 2026-02-01 12:00:00 +0900
+period: "2026.02"
 description: "LatentSync가 다룬 shortcut learning 문제와, ADLip에서 같은 문제를 다룬 과정"
 kind: 논문 읽기
 links:
