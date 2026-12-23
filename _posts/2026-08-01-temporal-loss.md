@@ -15,9 +15,11 @@ links:
 
 ## 진행 내용
 
-### 문제 확인
+### SyncNet loss 적용 전후 비교
 
-입술 영역의 Gaussian이 인접 프레임 사이에서 얼마나 변하는지 측정함 (Obama 영상 1개, 논문 이전의 예비 실험)
+#### 측정 조건
+
+- 입술 영역의 Gaussian이 인접 프레임 사이에서 얼마나 변하는지 측정함 (Obama 영상 1개, 논문 이전의 예비 실험)
 
 | 항목 | baseline | SyncNet loss 추가 |
 |---|---:|---:|
@@ -30,14 +32,14 @@ links:
 - 단, 이 값에는 떨림뿐 아니라 정상적인 입 움직임도 포함됨
     - 변화량 자체를 줄이는 loss를 쓰면 입 움직임도 같이 줄어들 수 있다고 판단
 
-### 시도한 방법
+### Temporal loss 변경 과정
 
 1. Gaussian 변화량의 acceleration 줄이기
     - 변화량이 아니라 변화량이 급격하게 바뀌는 정도를 줄임
     - GT와 비교하지 않기 때문에 빠른 입 움직임과 떨림을 완전히 구분하지 못함
 2. GT optical flow와 똑같이 맞추기
     - RAFT로 구한 GT의 optical flow를 정답으로 사용
-    - position은 안정됐지만 scale과 opacity의 변화가 커짐. optical flow로는 주로 position만 학습되기 때문
+    - position은 안정됐지만 scale과 opacity의 변화가 커짐. optical flow가 position 변화에 주로 영향을 준 것으로 추정
 3. GT보다 많이 움직인 만큼만 penalty 주기
     - GT와 똑같이 맞추는 대신, 생성한 프레임의 변화량이 GT의 변화량보다 클 때만 penalty를 줌
     - GT보다 적게 움직인 경우에는 penalty 없음
@@ -47,12 +49,18 @@ links:
 
 ### 최종 loss
 
+#### 계산 방법
+
 <div class="scroll"><math display="block"><msub><mi>L</mi><mi>temp</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>M</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>M</mi></mrow></munder><mi>max</mi><mo>(</mo><mo>|</mo><mi>Δ</mi><msub><mi>I</mi><mi>pred</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo><mo>|</mo><mo>−</mo><mo>|</mo><mi>Δ</mi><msub><mi>I</mi><mi>gt</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo><mo>|</mo><mo>,</mo><mn>0</mn><mo>)</mo></math></div>
 
-- ΔI: 인접한 두 프레임의 픽셀 차이
-- M: 얼굴 영역
+1. 인접 frame의 각 pixel에서 RGB 차이 벡터의 L2 norm 계산
+2. 생성 영상과 GT의 변화량 비교
+    - GT에서 입을 크게 벌린 경우 → 생성 영상도 GT만큼 변하는 구간에는 penalty가 없음
+    - GT에서 움직임이 없는 뺨 영역 → 생성 영상에서 발생한 변화량 전체에 penalty 적용
+3. 앞 frame의 얼굴 영역 M에서 평균을 구함
+    - [재구현 코드](https://github.com/jelsk/GaussianTalker/blob/paper-aisp2026/aisp2026/losses.py)에서는 연속 구간별로 계산해 서로 다른 구간 사이의 차이를 제외함
 
-GT 변화량이 0.10일 때
+#### GT 변화량이 0.10인 경우
 
 | 생성 결과의 변화량 | GT와 똑같이 맞추는 loss | L_temp |
 |---:|---:|---:|
@@ -60,7 +68,11 @@ GT 변화량이 0.10일 때
 | 0.10 | 0 | 0 |
 | 0.25 | 0.15 | 0.15 |
 
+#### 연속 구간 하나에 대한 구현 예시
+
 ```python
+import torch.nn.functional as F
+
 def temporal_loss(pred, gt, mask):
     # pred, gt: [T, 3, H, W] / mask: [T, 1, H, W]
     d_pred = (pred[1:] - pred[:-1]).norm(dim=1, keepdim=True)
@@ -72,7 +84,7 @@ def temporal_loss(pred, gt, mask):
 
 ## 결과
 
-LoRA, SyncNet loss와 함께 적용한 결과 (Lieu, Macron, May, Obama 평균)
+- LoRA, SyncNet loss와 함께 적용한 결과 (Lieu, Macron, May, Obama 평균)
 
 | 지표 | GaussianTalker | 제안 방법 |
 |---|---:|---:|
@@ -89,7 +101,7 @@ LoRA, SyncNet loss와 함께 적용한 결과 (Lieu, Macron, May, Obama 평균)
 - 픽셀 기준이라 rotation과 opacity 같은 값의 변화가 서로 상쇄되면 loss에 반영되지 않을 수 있음
 - L_temp만 제외한 실험이 논문에 없어서 이 loss만의 효과는 확인하지 못함
 
-## 다음 액션
+### 추가 실험 필요 항목
 
 - L_temp만 제외하고 비교
 - 입이 움직인 크기를 같이 측정해서 움직임이 줄어들지 않았는지 확인

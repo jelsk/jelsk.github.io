@@ -13,6 +13,10 @@ tail_includes:
 <article class="px-1" data-toc="{{ enable_toc }}">
   <header>
     <h1 data-toc-skip>{{ page.title }}</h1>
+    {% assign repository = site.data.repositories[page.url] %}
+    {% if repository %}
+      <p class="repo-line"><a href="https://github.com/{{ repository.path }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub · {{ repository.label | escape }}</a></p>
+    {% endif %}
     {% if page.description %}
       <p class="post-desc fw-light mb-4">{{ page.description }}</p>
     {% endif %}
@@ -20,7 +24,14 @@ tail_includes:
     <div class="post-meta text-muted">
       {% if page.kind %}{{ page.kind }} · {% endif %}{% if page.period %}{{ page.period }}{% else %}{{ page.date | date: '%Y.%m.%d' }}{% endif %}
     </div>
-    {% if page.links %}<p class="links">{% for l in page.links %}<a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% endfor %}</p>{% endif %}
+    {% if page.links %}
+      <p class="links">
+        {% for l in page.links %}
+          {% if repository and l.url contains 'github.com/jelsk/' %}{% continue %}{% endif %}
+          <a href="{{ l.url | relative_url }}">{{ l.title }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
   </header>
 
   {% if enable_toc %}

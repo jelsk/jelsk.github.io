@@ -1,0 +1,18 @@
+/projects/adlip.html:
+  path: jelsk/ADLip
+  label: jelsk/ADLip
+/blog/latentsync.html:
+  path: jelsk/ADLip
+  label: jelsk/ADLip
+/projects/aisp2026.html:
+  path: jelsk/GaussianTalker/tree/paper-aisp2026
+  label: jelsk/GaussianTalker · paper-aisp2026 (재구현)
+/blog/temporal-loss.html:
+  path: jelsk/GaussianTalker/tree/paper-aisp2026
+  label: jelsk/GaussianTalker · paper-aisp2026 (재구현)
+/projects/correspondence.html:
+  path: jelsk/GaussianTalker/tree/research-main
+  label: jelsk/GaussianTalker · research-main
+/blog/dgtalker.html:
+  path: jelsk/GaussianTalker/tree/research-main
+  label: jelsk/GaussianTalker · research-main (비교 연구)

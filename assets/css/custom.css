@@ -11,3 +11,45 @@ figure{margin:1.75rem 0}figure svg{display:block;width:100%;height:auto}figcapti
 
 /* 이름이 단어 중간에서 줄바꿈되지 않게 함 */
 #sidebar .site-title { word-break: keep-all; font-size: 1.3rem; white-space: nowrap; }
+
+/* Article headers and Markdown tables */
+main article header .repo-line {margin:.65rem 0 1rem;font-size:.94rem;line-height:1.55}
+.repo-line a {display:inline-flex;align-items:baseline;gap:.45rem;overflow-wrap:anywhere}
+.repo-line i {flex:none}
+main .content .table-wrapper {
+  width:100%;max-width:100%;overflow-x:auto;margin:1rem 0 1.6rem;
+  border:1px solid var(--line);border-radius:8px;
+}
+main .content .table-wrapper > table {
+  width:100%;min-width:100%;border-collapse:collapse;margin:0;
+  font-variant-numeric:tabular-nums;line-height:1.55;
+}
+main .content .table-wrapper > table :is(th,td) {
+  white-space:normal;word-break:keep-all;overflow-wrap:break-word;
+  padding:.65rem .85rem;font-size:.92rem;vertical-align:middle;
+  min-width:6.5rem;text-align:left;
+}
+main .content .table-wrapper > table thead {border-bottom:1px solid #d6dbe4}
+main .content .table-wrapper > table th {background:#f1f3f7;color:#32394b;font-weight:600}
+main .content .table-wrapper > table tbody tr {border-bottom:1px solid var(--line);background:#fff}
+main .content .table-wrapper > table tbody tr:nth-child(even) {background:#fafbfc}
+main .content .table-wrapper > table tbody tr:last-child {border-bottom:0}
+main .content .table-wrapper > table td[style*="right"] {white-space:nowrap}
+main .content .table-wrapper > table :is(th,td):first-child {min-width:7rem}
+@media(max-width:600px) {
+  main .content .table-wrapper > table :is(th,td) {padding:.55rem .65rem;font-size:.86rem;min-width:5.6rem}
+  main .content .table-wrapper > table :is(th,td):first-child {min-width:6rem}
+}
+main .content .table-wrapper > table td code {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px) {
+  main .content .table-wrapper > table :is(th,td)[style*="right"] {min-width:4.6rem}
+}
+main .content .table-wrapper > table:has(th:nth-child(7)) :is(th,td) {
+  padding-inline:.5rem;min-width:4.5rem;font-size:.86rem;
+}
+
+main .content figure.paper-figure {margin:1.6rem auto 2rem;scroll-margin-top:5rem}
+main .content .paper-figure .img-link {display:block;width:100%;line-height:0}
+main .content .paper-figure img {display:block;width:100%;height:auto}
+main .content .paper-figure figcaption {margin-top:.7rem;line-height:1.65;font-size:.87rem}
+main .content .paper-figure figcaption b {color:var(--ink)}

@@ -6,18 +6,202 @@ kind: "가톨릭대학교 컴퓨터 비전 연구실 · 캡스톤디자인"
 summary: "얼굴 전체 대신 입술 영역만 생성하는 모델. 캡스톤디자인 경진대회 장려상, 팀장"
 description: "얼굴 전체 대신 입술 영역만 생성하는 모델. 캡스톤디자인 경진대회 장려상, 팀장"
 links:
+  - {title: "음성을 무시하는 문제를 다룬 과정", url: "/blog/latentsync.html"}
   - {title: "코드", url: "https://github.com/jelsk/ADLip"}
 ---
-<p>기준 입술의 latent에 음성으로 예측한 변화량을 더해 입술 영상을 생성하는 모델. 팀장으로 generator와 학습 과정을 설계하고 구현함 (2026-1학기 캡스톤디자인 경진대회 장려상)</p>
-<h2 id="s1">구조</h2>
-<ol><li><b>입력</b> 기준 입술 16프레임은 VAE로, 음성은 Whisper-tiny로 변환</li><li><b>음성 cross-attention ×2</b> 입술 latent가 관련된 음성을 참조</li><li><b>시간 self-attention ×2</b> 프레임 사이의 움직임을 연결</li><li><b>출력</b> 예측한 변화량을 더해 VAE로 입술 영상 복원</li></ol>
-<p>VAE는 고정. generator 파라미터는 약 13.16M</p>
-<h2 id="s2">이렇게 설계한 이유</h2>
-<h3 id="s3">얼굴 전체 대신 입술만 생성</h3><p>음성이 가장 직접적으로 결정하는 부분이 입술이라고 판단해, 96×96 입술 영역의 변화량만 예측함</p>
-<h3 id="s4">sync loss를 단계적으로 추가</h3><p>reconstruction loss만으로는 음성과 입술이 거의 맞지 않음. LatentSync 기반 sync loss를 추가해 LSE-C가 0.083 → 5.472로 증가함</p>
-<h2 id="s5">결과</h2>
-<div class="scroll"><table class="n"><thead><tr><th>설정</th><th>LSE-C ↑</th><th>LSE-D ↓</th></tr></thead><tbody>
-<tr><td>sync loss 없음</td><td>0.083</td><td>14.983</td></tr><tr><td>LatentSync</td><td>5.472</td><td>9.071</td></tr><tr><td>SyncLT</td><td>1.898</td><td>12.146</td></tr><tr><td>LatentSync + SyncLT</td><td><b>5.966</b> </td><td><b>8.583</b> </td></tr></tbody></table></div>
-<p>SyncLT는 공동 연구자가 개발한 sync loss. 저장소에 코드가 없어 SyncLT를 포함한 두 결과는 저장소만으로 재현할 수 없음</p>
-<h2 id="s6">데이터</h2><p>HDTF 영상 구간 399개를 학습 318개, 검증 39개, 테스트 42개로 나눔. 얼굴 정렬, 입술 영역 추출, audio feature 정렬 과정을 직접 구현함</p>
-<h2 id="s7">한계</h2><ul><li>같은 원본 영상의 다른 구간이 학습과 테스트에 일부 겹침. 처음 보는 인물에 대한 성능을 측정한 결과가 아님</li><li>수치는 연구 당시의 기록이며, 코드를 정리한 뒤 다시 측정하지 않음</li></ul>
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>목표</strong> 음성에 대응되는 96×96 Lip-ROI 생성<ul>
+<li>speech audio에 따라 가장 직접적으로 변하는 영역이 입술이라고 판단</li>
+<li>동일 인물의 다른 구간에서 추출한 입술을 reference로 사용하고, audio에 따른 lip latent의 변화량을 예측하도록 구성함</li>
+</ul>
+</li>
+<li><strong>담당</strong> 팀장, HDTF 전처리 및 generator, training pipeline 설계·구현</li>
+<li><strong>결과</strong> 2026년 1학기 캡스톤디자인 경진대회 장려상</li>
+</ul>
+<h2 id="진행-내용">진행 내용</h2>
+<h3 id="data-preprocessing">Data preprocessing</h3>
+<h4 id="video-및-audio-feature-정렬">Video 및 audio feature 정렬</h4>
+<ol>
+<li>HDTF 영상에서 frame별로 MediaPipe FaceMesh를 사용해 landmark 추출<ul>
+<li>양 눈 위치를 기준으로 affine alignment 진행</li>
+<li>입술 landmark 20개를 기준으로 96×96 Lip-ROI 추출</li>
+</ul>
+</li>
+<li>영상에서 16 kHz mono audio 추출<ul>
+<li>Whisper-tiny encoder로 384차원 audio feature 생성</li>
+<li>영상은 25 fps, audio feature는 초당 50개이므로 원본 frame index에 맞춰 feature 선택<ul>
+<li>얼굴이 검출되지 않은 frame을 제외하더라도 음성과의 대응 관계가 유지되도록 원본 index 저장</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>SyncNet 입력에 사용할 80차원 mel spectrogram 별도 생성</li>
+</ol>
+<h4 id="학습-구간-구성">학습 구간 구성</h4>
+<ul>
+<li>HDTF 영상 구간 399개를 train 318개 / validation 39개 / test 42개로 분할<ul>
+<li>같은 원본 영상의 서로 다른 구간이 train과 test에 일부 포함됨</li>
+<li>처음 보는 인물에 대한 일반화 성능은 별도 확인 필요</li>
+</ul>
+</li>
+<li>한 sample당 연속 16 frame 사용<ul>
+<li>target과 reference가 같은 구간이면 음성을 사용하지 않고도 정답을 복사할 수 있음</li>
+<li>reference A, B와 target의 시작 frame이 서로 50 frame 이상 떨어지도록 선택함</li>
+</ul>
+</li>
+</ul>
+<h3 id="generator">Generator</h3>
+
+<figure id="adlip-pipeline" class="paper-figure" style="max-width:510px"><img src="/assets/figures/adlip-pipeline.png" width="1552" height="2564" alt="Reference 입술과 음성을 VAE와 Whisper로 변환한 뒤 두 attention을 거쳐 입술 16 frame을 생성하는 구조"><figcaption><b>성과공유회 포스터 · Figure 1</b>　ADLip 전체 구조 및 SyncLT 학습 과정</figcaption></figure>
+<ul>
+<li>VAE encoder와 decoder는 고정하고 generator만 학습함<ul>
+<li>generator parameter 수 13,158,404개</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>입력</th>
+<th>진행 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spatial Cross-Attention ×2</td>
+<td>reference lip latent, audio feature</td>
+<td>각 위치의 lip feature에 대응되는 음성 정보 반영</td>
+</tr>
+<tr>
+<td>Temporal Self-Attention ×2</td>
+<td>16 frame의 lip feature</td>
+<td>시간축을 따라 인접 frame 간 움직임 학습</td>
+</tr>
+<tr>
+<td>Residual update</td>
+<td>attention 전후 feature 차이</td>
+<td>변화량을 예측해 reference latent에 더함</td>
+</tr>
+<tr>
+<td>Decoding</td>
+<td>최종 lip latent</td>
+<td>고정된 VAE decoder로 입술 영상 복원</td>
+</tr>
+</tbody>
+</table>
+<h4 id="spatial-cross-attention">Spatial Cross-Attention</h4>
+<ul>
+<li>Query는 reference lip latent, Key / Value는 Whisper audio feature 사용</li>
+<li><a href="https://github.com/jelsk/ADLip/blob/main/models/generator.py">Generator 구현</a>에서 최종 출력은 <code>z_out = z_ref + α × Δz</code><ul>
+<li>입력 입술의 형태를 유지하면서 음성에 따라 달라지는 부분을 Δz로 학습</li>
+</ul>
+</li>
+</ul>
+<h3 id="progressive-training">Progressive training</h3>
+
+<figure id="adlip-stages" class="paper-figure" style="max-width:560px"><img src="/assets/figures/adlip-stages.png" width="1422" height="1434" alt="복원 학습 후 SyncNet loss를 추가하고 마지막 단계에서 adversarial loss와 SyncLT를 추가하는 과정"><figcaption><b>성과공유회 포스터 · Figure 2</b>　Stage별 loss 구성<br>그림 1·2의 Total Loss 첫 항은 λ₁ · L<sub>stage1</sub>로 정정함. L<sub>latent</sub> 외에 L<sub>same</sub>, L<sub>silence</sub>, L<sub>delta_reg</sub> 포함</figcaption></figure>
+<h4 id="stage-1-reconstruction-stabilization">Stage 1. Reconstruction &amp; Stabilization</h4>
+<ul>
+<li>같은 음성을 입력해도 reference 입 모양에 따라 결과가 달라질 수 있음<ul>
+<li>reference를 두 개 사용해 output 간 차이를 줄임</li>
+<li>무음을 입력했을 때의 변화량도 같이 확인함</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Loss</th>
+<th>학습 목적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L_latent</td>
+<td>target lip latent 복원</td>
+</tr>
+<tr>
+<td>L_same</td>
+<td>동일 audio와 서로 다른 reference를 입력했을 때 output 간 차이 감소</td>
+</tr>
+<tr>
+<td>L_silence</td>
+<td>무음 구간에서 불필요한 입술 움직임 억제</td>
+</tr>
+<tr>
+<td>L_delta_reg</td>
+<td>Δz가 과도하게 커지는 현상 방지</td>
+</tr>
+</tbody>
+</table>
+<h4 id="stage-2-audio-lip-alignment">Stage 2. Audio-Lip Alignment</h4>
+<ul>
+<li>복원 위주로 학습했을 때 LSE-C가 0.083으로 음성과 입 모양이 거의 맞지 않았음</li>
+<li>Stage 1 checkpoint에 LatentSync의 SyncNet loss 추가<ol>
+<li>생성한 Lip-ROI를 원래 얼굴 위치에 합성</li>
+<li>16 frame의 영상과 해당 구간의 mel을 SyncNet에 입력</li>
+<li>영상과 음성 embedding 간 유사도가 높아지도록 학습</li>
+</ol>
+</li>
+</ul>
+<h4 id="stage-3-lip-sync-visual-quality">Stage 3. Lip-Sync &amp; Visual Quality</h4>
+<ul>
+<li>Stage 2 checkpoint에 두 가지 학습 신호 추가<ul>
+<li><strong>L_adv</strong> mouth discriminator를 사용해 입술 영역의 화질 보완</li>
+<li><strong>L_syncLT</strong> 생성한 lip latent와 positive / negative audio embedding 간 contrastive loss 적용<ul>
+<li>SyncLT는 공동 연구자가 개발한 입술 전용 모듈</li>
+<li>공개 저장소에는 LatentSync 기반 학습 코드 포함</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="캡스톤-실험-결과">캡스톤 실험 결과</h2>
+
+<figure id="adlip-generation" class="paper-figure" style="max-width:680px"><img src="/assets/figures/adlip-generation.png" width="1476" height="634" alt="연속 16 frame의 실제 입술과 두 reference에 따른 생성 결과 및 동일 구간의 확대 비교"><figcaption><b>성과공유회 포스터 · Figure 3</b>　동일 음성에 서로 다른 reference를 사용한 16 frame 생성 결과. 하단 왼쪽은 GT, 오른쪽은 PredA</figcaption></figure>
+<ul>
+<li>아래 표는 sync loss 조합별 비교 결과임<ul>
+<li>LSE-C는 높을수록, LSE-D는 낮을수록 음성과 입 모양이 잘 맞음</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>적용한 sync loss</th>
+<th style="text-align: right;">LSE-C ↑</th>
+<th style="text-align: right;">LSE-D ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>없음</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">14.983</td>
+</tr>
+<tr>
+<td>LatentSync</td>
+<td style="text-align: right;">5.472</td>
+<td style="text-align: right;">9.071</td>
+</tr>
+<tr>
+<td>SyncLT</td>
+<td style="text-align: right;">1.898</td>
+<td style="text-align: right;">12.146</td>
+</tr>
+<tr>
+<td><strong>LatentSync + SyncLT</strong></td>
+<td style="text-align: right;"><strong>5.966</strong></td>
+<td style="text-align: right;"><strong>8.583</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>LatentSync 적용 시 LSE-C가 0.083 → 5.472로 증가<ul>
+<li>SyncLT를 같이 적용했을 때 LSE-C는 0.494 추가 증가, LSE-D는 0.488 감소</li>
+<li>비교한 네 가지 설정 중 두 loss를 같이 적용했을 때 두 지표 모두 가장 좋았음</li>
+</ul>
+</li>
+</ul>
