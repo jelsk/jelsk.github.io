@@ -1,0 +1,4 @@
+interface:
+  display_name: "포트폴리오 구성"
+  short_description: "프로젝트, 기술 블로그, 활동 및 소개 페이지의 분류와 연결을 정할 때 사용"
+  default_prompt: "$portfolio-writing 스킬로 포트폴리오 구성 작업을 진행해줘."

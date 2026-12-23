@@ -1,0 +1,4 @@
+interface:
+  display_name: "논문 그림 배치"
+  short_description: "PDF에서 관련 그림을 추출해 프로젝트와 블로그에 배치할 때 사용"
+  default_prompt: "$paper-figure 스킬로 논문 그림 배치 작업을 진행해줘."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "프로젝트 작성"
+  short_description: "구현한 모델과 연구 프로젝트의 역할, 실험 조건 및 결과를 정리할 때 사용"
+  default_prompt: "$project-writing 스킬로 프로젝트 작성 작업을 진행해줘."

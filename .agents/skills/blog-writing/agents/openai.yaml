@@ -1,0 +1,4 @@
+interface:
+  display_name: "기술 블로그 작성"
+  short_description: "실험 기록, 개념 스터디 또는 논문 리뷰를 개조식 기술 글로 작성할 때 사용"
+  default_prompt: "$blog-writing 스킬로 기술 블로그 작성 작업을 진행해줘."

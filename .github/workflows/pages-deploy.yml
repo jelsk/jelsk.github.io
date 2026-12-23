@@ -34,6 +34,13 @@ jobs:
           # If using the 'assets' git submodule from Chirpy Starter, uncomment above
           # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
 
+      - name: Check content and public files
+        run: |
+          python3 -m venv "$RUNNER_TEMP/portfolio-checks"
+          "$RUNNER_TEMP/portfolio-checks/bin/python" -m pip install 'PyYAML>=6,<7'
+          "$RUNNER_TEMP/portfolio-checks/bin/python" scripts/validate_content.py
+          python3 scripts/check_publication.py
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -48,6 +55,11 @@ jobs:
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: "production"
+
+      - name: Verify local links and exclusions
+        run: |
+          python3 scripts/validate_links.py
+          python3 scripts/check_publication.py --site
 
       - name: Test site
         run: |

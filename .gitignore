@@ -5,3 +5,10 @@ Gemfile.lock
 vendor
 .bundle
 .DS_Store
+
+# Local review environment
+.local/
+.venv/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,4 @@
+interface:
+  display_name: "연구 결과 검토"
+  short_description: "논문 수치, 평가 환경, 코드와 연구 기록의 차이를 검토할 때 사용"
+  default_prompt: "$research-review 스킬로 연구 결과 검토 작업을 진행해줘."

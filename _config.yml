@@ -41,4 +41,4 @@ compress_html:
   blanklines: false
   ignore: {envs: [development]}
 jekyll-archives: {enabled: []}
-exclude: [README.md, LICENSE-chirpy, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, LICENSE-chirpy, Gemfile, Gemfile.lock, vendor, AGENTS.md, CLAUDE.md, .agents, .codex, scripts, .local, .venv]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "연구 README 작성"
+  short_description: "공개 연구 코드의 사용 방법과 실험 결과를 README로 작성할 때 사용"
+  default_prompt: "$github-readme 스킬로 연구 README 작성 작업을 진행해줘."

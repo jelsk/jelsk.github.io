@@ -1,0 +1,4 @@
+interface:
+  display_name: "포트폴리오 공개 검토"
+  short_description: "콘텐츠 변경을 검토하거나 GitHub 게시 전 공개 범위와 렌더링을 점검할 때 사용"
+  default_prompt: "$portfolio-review 스킬로 포트폴리오 공개 검토 작업을 진행해줘."
