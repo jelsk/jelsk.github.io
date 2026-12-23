@@ -1,0 +1,45 @@
+theme: jekyll-theme-chirpy
+lang: ko-KR
+timezone: Asia/Seoul
+title: 정인하
+tagline: 음성에 맞춰 말하는 얼굴과 입술 영상을 생성하는 모델을 연구함
+description: 정인하의 포트폴리오와 블로그
+url: "https://jelsk.github.io"
+baseurl: ""
+github: {username: jelsk}
+social:
+  name: 정인하
+  email: dlsgk731@catholic.ac.kr
+  links: ["https://github.com/jelsk"]
+theme_mode: light
+avatar: /assets/avatar.jpg
+toc: true
+pwa: {enabled: false}
+
+collections:
+  tabs: {output: true, sort_by: order}
+  projects: {output: true, sort_by: order, permalink: "/projects/:name.html"}
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, toc: true, permalink: "/blog/:title.html", section: /blog/}
+  - scope: {path: "", type: projects}
+    values: {layout: post, toc: true, section: /projects/}
+  - scope: {path: "", type: tabs}
+    values: {layout: page, permalink: "/:title/"}
+
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span: {line_numbers: false}
+    block: {line_numbers: true, start_line: 1}
+sass: {style: compressed}
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore: {envs: [development]}
+jekyll-archives: {enabled: []}
+exclude: [README.md, LICENSE-chirpy, Gemfile, Gemfile.lock, vendor]

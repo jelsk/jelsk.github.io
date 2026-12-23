@@ -1,0 +1,23 @@
+---
+title: "ADLip: 입술 영역만 생성하는 모델"
+order: 3
+period: 2026.01 ~ 2026.06
+kind: "가톨릭대학교 컴퓨터 비전 연구실 · 캡스톤디자인"
+summary: "얼굴 전체 대신 입술 영역만 생성하는 모델. 캡스톤디자인 경진대회 장려상, 팀장"
+description: "얼굴 전체 대신 입술 영역만 생성하는 모델. 캡스톤디자인 경진대회 장려상, 팀장"
+links:
+  - {title: "코드", url: "https://github.com/jelsk/ADLip"}
+---
+<p>기준 입술의 latent에 음성으로 예측한 변화량을 더해 입술 영상을 생성하는 모델. 팀장으로 generator와 학습 과정을 설계하고 구현함 (2026-1학기 캡스톤디자인 경진대회 장려상)</p>
+<h2 id="s1">구조</h2>
+<ol><li><b>입력</b> 기준 입술 16프레임은 VAE로, 음성은 Whisper-tiny로 변환</li><li><b>음성 cross-attention ×2</b> 입술 latent가 관련된 음성을 참조</li><li><b>시간 self-attention ×2</b> 프레임 사이의 움직임을 연결</li><li><b>출력</b> 예측한 변화량을 더해 VAE로 입술 영상 복원</li></ol>
+<p>VAE는 고정. generator 파라미터는 약 13.16M</p>
+<h2 id="s2">이렇게 설계한 이유</h2>
+<h3 id="s3">얼굴 전체 대신 입술만 생성</h3><p>음성이 가장 직접적으로 결정하는 부분이 입술이라고 판단해, 96×96 입술 영역의 변화량만 예측함</p>
+<h3 id="s4">sync loss를 단계적으로 추가</h3><p>reconstruction loss만으로는 음성과 입술이 거의 맞지 않음. LatentSync 기반 sync loss를 추가해 LSE-C가 0.083 → 5.472로 증가함</p>
+<h2 id="s5">결과</h2>
+<div class="scroll"><table class="n"><thead><tr><th>설정</th><th>LSE-C ↑</th><th>LSE-D ↓</th></tr></thead><tbody>
+<tr><td>sync loss 없음</td><td>0.083</td><td>14.983</td></tr><tr><td>LatentSync</td><td>5.472</td><td>9.071</td></tr><tr><td>SyncLT</td><td>1.898</td><td>12.146</td></tr><tr><td>LatentSync + SyncLT</td><td><b>5.966</b> </td><td><b>8.583</b> </td></tr></tbody></table></div>
+<p>SyncLT는 공동 연구자가 개발한 sync loss. 저장소에 코드가 없어 SyncLT를 포함한 두 결과는 저장소만으로 재현할 수 없음</p>
+<h2 id="s6">데이터</h2><p>HDTF 영상 구간 399개를 학습 318개, 검증 39개, 테스트 42개로 나눔. 얼굴 정렬, 입술 영역 추출, audio feature 정렬 과정을 직접 구현함</p>
+<h2 id="s7">한계</h2><ul><li>같은 원본 영상의 다른 구간이 학습과 테스트에 일부 겹침. 처음 보는 인물에 대한 성능을 측정한 결과가 아님</li><li>수치는 연구 당시의 기록이며, 코드를 정리한 뒤 다시 측정하지 않음</li></ul>

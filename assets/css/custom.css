@@ -1,0 +1,10 @@
+:root:root{--link-color:#535da6;--toc-highlight:#535da6;--ink:#1d1d1f;--line:#e8e8ed;--link:#535da6;--mute:#6e6e73}
+body,h1,h2,h3,h4,.site-title,.card-title,#topbar-title{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important}
+main{word-break:keep-all;overflow-wrap:break-word}
+#sidebar .site-subtitle{font-style:normal!important;word-break:keep-all}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:10px 0 0;font-size:.95rem}
+.scroll{overflow-x:auto;margin:0 0 1.25rem}
+table.n th:not(:first-child),table.n td:not(:first-child){text-align:right}
+figure{margin:1.75rem 0}figure svg{display:block;width:100%;height:auto}figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mute)}
+.row-item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:10px 0}.row-item>span{color:var(--mute);font-size:.92rem}.row-item h3{font-size:1.02rem;margin:0}.row-item p{margin:0}.row-item ul{margin:4px 0 0}
+@media(max-width:600px){.row-item{grid-template-columns:1fr;gap:0}}

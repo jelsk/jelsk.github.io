@@ -1,0 +1,13 @@
+<div id="post-list" class="flex-grow-1">
+{% for item in include.items %}
+  <article class="card-wrapper card">
+    <a href="{{ item.url | relative_url }}" class="post-preview row g-0">
+      <div class="card-body d-flex flex-column">
+        <h2 class="card-title my-2 mt-md-0" data-toc-skip>{{ item.short | default: item.title }}</h2>
+        <div class="card-text content mt-0 mb-3"><p>{{ item.description }}</p></div>
+        <div class="post-meta"><i class="far fa-calendar fa-fw me-1"></i>{% if item.period %}{{ item.period }}{% else %}{{ item.date | date: '%Y.%m.%d' }}{% endif %}</div>
+      </div>
+    </a>
+  </article>
+{% endfor %}
+</div>
