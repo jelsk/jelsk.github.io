@@ -6,4 +6,4 @@
 - 새 글은 Markdown 우선. 기존 HTML 프로젝트는 경로와 front matter 유지. 수식은 기존 MathML 또는 지원되는 렌더러 사용.
 - 이미지에는 설명용 alt, figure에는 캡션 및 출처 추가. 표는 Chirpy가 table-wrapper를 적용하므로 중복 래핑을 피함.
 - 양식의 안내 문구 대신 실제 내용을 작성하고 사용하지 않는 선택 절과 안내 주석은 제거. 초안의 `⟦…⟧` 표식은 게시 전에 남기지 않음.
-- 새 대표 프로젝트는 `_projects/이름.md`, 목록에 따로 올리지 않는 상세 글은 `projects/이름.md`와 `layout: post`, `section: /projects/` 사용. 기존 HTML 글에 Markdown 본문을 그대로 붙여 넣지 않음.
+- 새 대표 프로젝트는 `_projects/이름.md`, 개별 실험은 `_posts/YYYY-MM-DD-이름.md`에 작성. 블로그로 옮긴 단면 검사 글 2편의 기존 `/projects/*.html` permalink 유지. 기존 HTML 글에 Markdown 본문을 그대로 붙여 넣지 않음.

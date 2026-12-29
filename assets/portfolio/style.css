@@ -91,3 +91,11 @@ th:first-child,td:first-child{text-align:left}
  table{print-color-adjust:exact;border-color:#d6dbe4}
  a{color:#424b86;border:0}
 }
+
+.stack span{color:#525967}
+.stack li+li{margin-top:.35em}
+@media print{
+ .stack{font-size:10.6pt}
+ .stack li+li{margin-top:3px}
+ section:first-child h2{margin-top:16px}
+}

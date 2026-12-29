@@ -4,8 +4,8 @@
 
 | 연구 | 공개 코드 | 적용 URL |
 |---|---|---|
-| ADLip | [ADLip](https://github.com/jelsk/ADLip) | `/projects/adlip.html`, `/blog/latentsync.html` |
-| 얼굴 속성별 Gaussian 제어 | [research-main](https://github.com/jelsk/GaussianTalker/tree/research-main) | `/projects/correspondence.html`, `/blog/dgtalker.html` |
+| ADLip | [ADLip](https://github.com/jelsk/ADLip) | `/projects/adlip.html`, `/blog/adlip-gradient.html`, `/blog/latentsync.html`, `/blog/adlip-attention.html` |
+| 얼굴 속성별 Gaussian 제어 | [research-main](https://github.com/jelsk/GaussianTalker/tree/research-main) | `/projects/correspondence.html`, `/blog/mouth-state.html`, `/blog/dgtalker.html` |
 | AISP 2026 | [paper-aisp2026](https://github.com/jelsk/GaussianTalker/tree/paper-aisp2026) | `/projects/aisp2026.html`, `/blog/temporal-loss.html` |
 
 - ADLip의 SyncLT는 공동 연구자 모듈. 공개 구현과 캡스톤 결과의 범위를 구분.

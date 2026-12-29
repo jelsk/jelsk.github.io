@@ -1,7 +1,7 @@
 # 세션 인계
 
 - 공개 기준은 원격의 해당 커밋. 현재 작업 트리, 인덱스, 로컬 초안을 구분함. 작업 시작 시 README와 관련 Actions 결과를 확인하고 기존 미리보기 서버의 경로와 포트를 구분.
-- 대표 프로젝트는 `_projects/`, 단면 검사 상세 글은 `projects/`, 블로그는 `_posts/`, 메뉴는 `_tabs/`에서 관리. 편수와 URL은 `python3 scripts/validate_content.py --list`로 확인.
+- 대표 프로젝트는 `_projects/`, 단면 검사 실험을 포함한 블로그는 `_posts/`, 메뉴는 `_tabs/`에서 관리. 편수와 URL은 `python3 scripts/validate_content.py --list`로 확인.
 - 제목 아래 코드 링크는 [페이지별 설정](../../_data/repositories.yml)에서 관리. [연구별 연결](project-history.md)과 대조. 비공개 주소, 내부 참고 문서, 검토용 README 제외.
 - 회사 프로젝트와 평가 수치는 기존 공개 범위를 넘어서는 경우 공개 가능 여부를 별도로 확인.
 

@@ -7,7 +7,7 @@ permalink: /portfolio/
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=ij1">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=ih1">
 <title>정인하 · Computer Vision Portfolio</title>
 <meta name="description" content="AI 엔지니어 정인하의 경력, 금속 부품 단면 검사 프로젝트, 음성 기반 얼굴 생성 연구와 논문">
 <link rel="stylesheet" href="/assets/css/custom.css">
@@ -23,19 +23,22 @@ permalink: /portfolio/
 <nav aria-label="연락처"><a href="mailto:dlsgk731@catholic.ac.kr">dlsgk731@catholic.ac.kr</a><a href="https://github.com/jelsk">github.com/jelsk</a><a href="https://jelsk.github.io/">jelsk.github.io</a></nav>
 <h2>소개</h2>
 <p>안녕하세요. 컴퓨터 비전 모델을 개발하는 AI 엔지니어 정인하입니다.</p>
-<p>모델이 예상과 다른 결과를 냈을 때, 그 원인을 찾아 학습 방법을 바꿔 보는 과정에 특히 흥미를 느낍니다.</p>
-<p>가톨릭대학교 컴퓨터 비전 연구실에서는 음성에 맞춰 얼굴을 생성하는 모델을 연구했습니다. 입 모양이 발음에 더 잘 맞도록 학습하자 입 주변이 떨리기 시작했습니다. 실제 영상과 생성 영상을 한 프레임씩 비교한 뒤, 생성 영상에서 프레임 간 변화가 실제 영상보다 큰 부분에만 손실을 주도록 설계했습니다.</p>
-<p>Nota에서는 금속 부품의 단면을 스캔해 치수를 검사하는 시스템을 개발했습니다. 모델이 찾아낸 단면이 정답과 거의 겹쳐도 경계가 조금만 어긋나면 치수 오차가 허용 범위를 넘었습니다. 그래서 경계에 걸친 픽셀마다 부품이 차지하는 면적을 계산해 학습 데이터에 반영했습니다.</p>
+<p>컴퓨터 비전 모델이 입력에서 어떤 정보를 골라 쓰는지에 관심이 있습니다. 논문에서 읽은 방법을 직접 구현하고, 예상과 다른 결과가 나오면 입력과 학습 조건을 하나씩 바꿔 보며 원인을 찾습니다.</p>
+<p>가톨릭대학교 컴퓨터 비전 연구실에서는 음성에 맞춰 얼굴을 생성하는 모델을 연구했습니다. 모델이 음성을 얼마나 활용하는지 알아보기 위해 기준 입술 이미지를 고정하고 음성만 바꿔 봤습니다. 또한 발음에 필요한 움직임을 유지하면서 입 주변의 떨림을 줄이기 위해 실제 영상의 프레임 간 변화량을 기준으로 손실 함수를 설계했습니다.</p>
+<p>Nota에서는 금속 부품의 단면을 스캔해 치수를 검사하는 시스템을 개발했습니다. 픽셀보다 작은 경계 오차를 다루기 위해 합성 데이터를 만들고, 분할 모델을 경량화한 뒤 실제 부품의 치수 오차와 추론 시간을 함께 확인했습니다.</p>
 <h2>경력 및 학력</h2>
 <dl>
 <dt>2026.10 – 2027.02</dt><dd><strong>Nota Inc.</strong> · AI Engineer Intern<br><span class="role-detail">단면 검사 프로젝트 · 분할 모델 경량화, CAD 도면 검색 및 정렬</span></dd>
 <dt>2025.11 – 2026.08</dt><dd><strong>가톨릭대학교 컴퓨터 비전 연구실</strong> · 학부연구생<br><span class="role-detail">음성 기반 얼굴 생성과 입술 동기화 연구</span></dd>
 <dt>2023.03 – 2027.02</dt><dd><strong>가톨릭대학교</strong> · 데이터사이언스학과</dd>
 </dl>
-<h2>기술 활용</h2>
-<ul>
-<li><strong>PyTorch · TensorRT</strong>　단면 분할 모델의 모듈별 실행 시간을 측정하고 경량화한 모델의 FP16 추론 속도와 치수 오차를 비교했습니다.</li>
-<li><strong>3D Gaussian Splatting · LoRA</strong>　음성에 따라 얼굴을 생성하는 GaussianTalker의 교차 어텐션에 LoRA를 적용해 입술 동기화를 학습했습니다.</li>
+<h2>프로젝트별 기술 활용</h2>
+<ul class="stack">
+<li><strong>단면 분할</strong>　PyTorch · BiRefNet · U-Net　<span>합성 데이터 생성, 파인튜닝 및 출력 증류</span></li>
+<li><strong>추론 최적화</strong>　ONNX · TensorRT　<span>연산별 정밀도 설정, FP16 추론 시간 측정</span></li>
+<li><strong>CAD 검색</strong>　Metric Learning · ICP　<span>후보 검색, 윤곽 검증 및 정렬 최적화</span></li>
+<li><strong>AISP 2026</strong>　3DGS · LoRA · SyncNet　<span>교대 학습 및 Temporal Loss 설계</span></li>
+<li><strong>ADLip</strong>　Whisper · Cross-Attention　<span>전처리, Generator 및 학습 파이프라인 구현</span></li>
 </ul>
 <h2>논문 및 수상</h2>
 <ul>
@@ -73,11 +76,19 @@ permalink: /portfolio/
 <table><tr><th>영상 4개 평균</th><th>LSE-C ↑</th><th>LSE-D ↓</th><th>TWE ↓ (×10⁻⁴)</th></tr>
 <tr><td>GaussianTalker</td><td>5.787</td><td>8.745</td><td>2.244</td></tr><tr><td>제안 모델</td><td>6.050</td><td>8.445</td><td>2.216</td></tr></table>
 <small>동기화 지표는 모두 개선됐고 TWE는 약 1.2% 감소함. 시간 손실과 학습 방식 변경을 함께 적용한 결과임.</small>
-<nav><a href="https://jelsk.github.io/blog/temporal-loss.html">시간 손실 설계 과정 ↗</a><a href="https://github.com/jelsk/GaussianTalker/tree/paper-aisp2026">논문 재구현 코드 ↗</a></nav>
+<figure class="research-video" id="aisp-video">
+<video controls playsinline preload="none" poster="/assets/video/aisp.jpg" aria-label="원본과 두 모델의 발음별 입 모양 비교" src="/assets/video/aisp.mp4"></video>
+<figcaption>왼쪽부터 원본, GaussianTalker, AISP 제안 모델. 아래는 같은 프레임의 입 주변 확대 화면입니다. · <a href="/assets/video/aisp.mp4">영상 열기</a></figcaption>
+</figure>
+<nav><a href="https://jelsk.github.io/projects/aisp2026.html">AISP 프로젝트 ↗</a><a href="https://jelsk.github.io/blog/temporal-loss.html">시간 손실 설계 과정 ↗</a><a href="https://github.com/jelsk/GaussianTalker/tree/paper-aisp2026">논문 재구현 코드 ↗</a></nav>
 <div class="block"><h3>ADLip　·　음성으로 입술 영상 생성하기</h3>
-<div class="row" ><div><p>팀장으로 전처리, 생성기와 학습 과정을 구현했습니다. 기준 입술 이미지와 Whisper 음성 특징으로 96×96 입술 영상 16프레임을 생성했습니다.</p></div>
+<div class="row" ><div><p>연산 비용을 줄이기 위해 생성 범위를 96×96 입술 영역으로 좁혔습니다. 4인 팀의 팀장으로 HDTF 전처리, Generator와 학습 파이프라인을 설계하고 구현했습니다.</p></div>
 <figure><img src="/assets/figures/adlip-generation.png" alt="연속 프레임의 실제 입술과 생성된 입술"><figcaption>ADLip　실제 영상(좌) · 생성 영상(우)</figcaption></figure></div>
-<p>LSE-C는 동기화 손실 없이 0.083, LatentSync 기반 손실을 적용했을 때 5.472였습니다. 공동 연구자가 개발한 SyncLT를 함께 적용한 결과는 5.966이었습니다.</p></div>
+<p>SyncNet 입력에 맞춰 한 번에 16프레임을 생성하도록 변경했습니다. 팀 실험에서 LSE-C는 동기화 손실 없이 0.083, LatentSync 적용 시 5.472, 연구실 동료가 독립적으로 개발한 SyncLT를 함께 적용했을 때 5.966이었습니다.</p></div>
 <div class="box"><b>별도 실험　/　입 모양이 평균으로 수렴한 원인 추적</b><p>GaussianTalker의 입술과 눈 어텐션을 분리해도 입 모양이 비슷해졌습니다. 음성 특징만으로 입 모양 7가지를 분류해 보니 한 인물의 영상 마지막 20%에서 정확도는 28.5%였습니다.</p></div>
+<figure class="research-video" id="correspondence-video">
+<video controls playsinline preload="none" poster="/assets/video/correspondence.jpg" aria-label="얼굴 속성별 Gaussian 분리 제어 결과" src="/assets/video/correspondence.mp4"></video>
+<figcaption>왼쪽은 Test, 오른쪽은 Proposed. 눈 깜빡임과 입을 벌리는 정도를 비교할 수 있습니다. · <a href="/assets/video/correspondence.mp4">영상 열기</a></figcaption>
+</figure>
 <nav><a href="https://github.com/jelsk/ADLip">ADLip 코드 ↗</a><a href="https://jelsk.github.io/projects/correspondence.html">입 모양 분류 실험 ↗</a></nav>
 </section></main></body></html>

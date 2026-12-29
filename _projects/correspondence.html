@@ -5,198 +5,56 @@ period: 2026.06 ~ 2026.08
 kind: "가톨릭대학교 컴퓨터 비전 연구실"
 summary: "입술, 눈, 시점 조건이 관련된 Gaussian을 직접 참조하도록 attention을 분리한 실험"
 description: "입술, 눈, 시점 조건이 관련된 Gaussian을 직접 참조하도록 attention을 분리한 실험"
-links:
-  - {title: "DGTalker와 비교", url: "/blog/dgtalker.html"}
-  - {title: "코드", url: "https://github.com/jelsk/GaussianTalker"}
 ---
-<h2 id="overview">Overview</h2>
+<h2 id="overview">연구 개요</h2>
 <ul>
-<li>GaussianTalker는 기준 얼굴(canonical 3D Gaussian) 하나에 audio, eye, viewpoint feature를 입력해 frame별 deformation을 예측함</li>
-<li><strong>가설</strong> 각 조건에 대응되는 Gaussian을 상태별로 구성해 두고, 입력 feature가 해당 상태를 직접 선택하도록 하면 조건과 얼굴 움직임 사이의 대응 관계를 더 명확하게 학습할 수 있을 것으로 판단</li>
-<li><strong>담당</strong> 기존 attention 구조 분석, 상태별 canonical 구성 및 attention 설계·실험</li>
+<li><strong>출발점</strong>　기존 GaussianTalker는 한 개의 기준 얼굴에 음성, 눈 감김, 시점 정보를 함께 입력해 프레임별 변형을 예측함</li>
+<li><strong>가설</strong>　입을 다물었을 때와 크게 벌렸을 때의 Gaussian 배치를 따로 학습해 두면 음성에 따라 필요한 상태를 선택할 수 있을 것으로 예상함</li>
+<li><strong>담당</strong>　상태별 기준 얼굴 구성, Attention 설계 및 분리 제어 실험</li>
 </ul>
-<h2 id="진행-내용">진행 내용</h2>
-<h3 id="semantic-canonical-construction">Semantic Canonical Construction</h3>
-<ol>
-<li>각 frame에서 입 모양, 눈 감김 정도, head pose 추출</li>
-<li>속성별로 frame을 나누고 해당 상태의 기준 Gaussian 학습</li>
-<li>각 상태에서 사용할 Gaussian point의 영역을 정하고 xyz 좌표 추출</li>
-</ol>
+<h2 id="진행-내용">조건별로 참조하는 Gaussian 분리</h2>
+<p>같은 인물의 영상에서 프레임마다 입 모양, 눈 감김 정도, 머리 회전각을 추출하고 속성별로 프레임을 묶어 각 상태의 기준 얼굴을 학습함.</p>
+
 <table>
-<thead>
-<tr>
-<th>구분</th>
-<th>frame을 나눈 기준</th>
-<th style="text-align: right;">상태 수</th>
-<th>사용 영역</th>
-</tr>
-</thead>
+<thead><tr><th>입력 조건</th><th>구분 기준</th><th>참조 영역</th></tr></thead>
 <tbody>
-<tr>
-<td>Lip</td>
-<td>3DMM mouth geometry로 K-means</td>
-<td style="text-align: right;">7</td>
-<td>입술</td>
-</tr>
-<tr>
-<td>Eye</td>
-<td>OpenFace AU45 값 0.5, 0.99 기준</td>
-<td style="text-align: right;">3</td>
-<td>눈</td>
-</tr>
-<tr>
-<td>Viewpoint</td>
-<td>head pose rotation으로 K-means</td>
-<td style="text-align: right;">4</td>
-<td>얼굴 전체</td>
-</tr>
-</tbody>
-</table>
-<h4 id="영역별로-gaussian을-구성한-이유">영역별로 Gaussian을 구성한 이유</h4>
+<tr><td>음성</td><td>입 모양 7개</td><td>입술</td></tr>
+<tr><td>눈 감김</td><td>눈을 감은 정도 3단계</td><td>눈</td></tr>
+<tr><td>시점</td><td>머리 회전 방향 4개</td><td>얼굴 전체</td></tr>
+</tbody></table>
 <ul>
-<li>Lip / Eye<ul>
-<li>입이 닫힌 상태와 크게 벌어진 상태, 눈을 뜬 상태와 감은 상태에서 해당 영역의 Gaussian 배치가 달라짐</li>
-<li>각 상태에서 입술 또는 눈에 해당하는 point만 추출</li>
+<li><strong>입술과 눈</strong>　각 기준 얼굴에서 해당 부위의 Gaussian만 추출함. 입술은 음성 특징으로, 눈은 눈 감김 값으로 각 상태를 참조하도록 구성함</li>
+<li><strong>시점</strong>　머리가 회전하면 얼굴 전체에서 보이는 영역이 바뀌므로 참조 범위를 얼굴 전체로 설정함</li>
+<li>입술과 눈에서는 부위별 Attention 출력에 시점 정보를 결합하고, 나머지 영역에는 시점 출력만 사용함</li>
 </ul>
-</li>
-<li>Viewpoint<ul>
-<li>머리 회전에 따라 얼굴 전체에서 보이는 위치가 달라지므로 영역을 제한하지 않음</li>
-</ul>
-</li>
-</ul>
-<h3 id="attention-구성">Attention 구성</h3>
+
+<h2 id="결과-및-추가-실험">생성 결과와 원인 분석</h2>
+<figure class="research-video" id="correspondence-video">
+<video controls playsinline preload="none" poster="/assets/video/correspondence.jpg" aria-label="얼굴 속성별 Gaussian 분리 제어 결과" src="/assets/video/correspondence.mp4"></video>
+<figcaption>왼쪽은 Test, 오른쪽은 Proposed. 눈 깜빡임과 입을 벌리는 정도를 비교할 수 있습니다. · <a href="/assets/video/correspondence.mp4">영상 열기</a></figcaption>
+</figure>
 <ul>
-<li>각 상태에서 구한 xyz를 tri-plane에 입력해 64차원 feature 추출<ul>
-<li>Value는 해당 feature를 그대로 사용</li>
-<li>Key는 상태 번호 embedding을 함께 넣어 변환함</li>
+<li>눈 깜빡임과 머리 움직임은 나타났으나 <strong>음성이 달라져도 입 모양은 평균적인 형태로 수렴함</strong></li>
 </ul>
-</li>
-</ul>
+<h3 id="진단-실험">입술 움직임이 작아지는 원인을 좁힌 과정</h3>
 <table>
-<thead>
-<tr>
-<th>Branch</th>
-<th>Query</th>
-<th>참조할 Gaussian</th>
-</tr>
-</thead>
+<thead><tr><th>확인하려던 부분</th><th>변경한 조건</th></tr></thead>
 <tbody>
-<tr>
-<td>Audio</td>
-<td>입술 위치 feature + audio feature</td>
-<td>입 모양 7개 상태의 입술 Gaussian</td>
-</tr>
-<tr>
-<td>Eye</td>
-<td>눈 위치 feature + eye feature</td>
-<td>눈 감김 3개 상태의 눈 Gaussian</td>
-</tr>
-<tr>
-<td>Viewpoint</td>
-<td>얼굴 위치 feature + camera feature</td>
-<td>4개 시점에서 각각 가까운 Gaussian 8개</td>
-</tr>
-</tbody>
-</table>
-<h4 id="attention-결과-결합">Attention 결과 결합</h4>
+<tr><td>음성 정보가 전달되는 경로</td><td><strong>ResFix</strong>에서 잔차 연결의 조건 특징을 제외하고, <strong>MatrixQuery</strong>에서는 위치별 행렬과 음성 특징을 곱해 Query를 구성함</td></tr>
+<tr><td>입 벌림을 직접 학습할 필요성</td><td><strong>LipOpen</strong>은 입 벌림 정도에 손실을 추가하고, <strong>LipHead</strong>는 입술 위치 변화만 예측하는 출력층을 추가함</td></tr>
+<tr><td>잘못된 상태 선택의 영향</td><td><strong>Router</strong>는 음성으로 한 상태를 선택하고, <strong>Router Oracle</strong>은 정답 상태를 직접 입력하도록 구성함</td></tr>
+</tbody></table>
+<p>상태 선택에 쓰이는 음성 특징을 따로 확인하기 위해 ResFix에서 추출한 특징으로 입 모양 7개를 분류함. 인물 1명의 영상 마지막 20%에서 정확도는 <strong>28.5%</strong>였음. 7개 중 균등하게 고르면 14.3%임.</p>
+
+<h2 id="limitations">한계</h2>
 <ul>
-<li><a href="https://github.com/jelsk/GaussianTalker/blob/research-main/stage2/model.py">Stage 2 구현</a><ul>
-<li>입술 위치에서 Audio와 Viewpoint 출력을 이어 붙인 뒤 lip fusion layer에 입력</li>
-<li>눈 위치에서 Eye와 Viewpoint 출력을 같은 방식으로 결합</li>
-<li>나머지 영역은 Viewpoint 출력 사용</li>
+<li>28.5%는 입 모양 분류 정확도임. 생성 영상의 음성 동기화 성능은 별도 평가가 필요함</li>
+<li>한 인물의 결과만으로 움직임이 작아진 원인을 특정하기 어려웠음</li>
 </ul>
-</li>
-<li>얼굴 전체에 L1, perceptual, SSIM loss 적용<ul>
-<li>입술 영역에 L1 loss 추가</li>
-</ul>
-</li>
-</ul>
-<h2 id="결과-및-추가-실험">결과 및 추가 실험</h2>
-<h3 id="속성별-결과">속성별 결과</h3>
+<h2 id="related-posts">관련 실험 기록</h2>
 <ul>
-<li><strong>Eye / Viewpoint</strong> 기존 모델과 같이 눈 깜빡임과 머리 움직임이 생성됨</li>
-<li><strong>Lip</strong> 입력 음성에 따라 입 모양 7개 중 대응되는 상태를 명확히 선택하지 못했음<ul>
-<li>reconstruction loss를 만족하는 평균적인 mouth motion으로 수렴함</li>
-</ul>
-</li>
-</ul>
-<h3 id="입술-움직임이-작아지는-원인-확인">입술 움직임이 작아지는 원인 확인</h3>
-<h4 id="구조-및-loss-변경">구조 및 loss 변경</h4>
-<table>
-<thead>
-<tr>
-<th>실험</th>
-<th>변경 내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ResFix</td>
-<td>attention의 residual 입력에서 조건 feature 제외</td>
-</tr>
-<tr>
-<td>MatrixQuery</td>
-<td>위치별 64×64 행렬과 audio feature의 곱으로 Query 구성</td>
-</tr>
-<tr>
-<td>LipOpen</td>
-<td>입 벌림 정도에 대한 loss 추가</td>
-</tr>
-<tr>
-<td>LipHead</td>
-<td>입술 위치 변화만 예측하는 출력층 추가</td>
-</tr>
-<tr>
-<td>Router</td>
-<td>음성으로 입술 상태 하나를 선택한 뒤 해당 Gaussian만 참조</td>
-</tr>
-<tr>
-<td>Router Oracle</td>
-<td>정답 상태를 직접 입력해 상태 선택 과정의 영향 확인</td>
-</tr>
-</tbody>
-</table>
-<h4 id="audio-feature만으로-입-모양을-구분하는-실험">Audio feature만으로 입 모양을 구분하는 실험</h4>
-<ul>
-<li>ResFix checkpoint에서 인물 1명의 영상 7,272 frame 사용<ul>
-<li>학습된 audio feature를 작은 MLP에 입력</li>
-<li>3DMM으로 구한 입술 상태 7개 중 정답을 맞히는지 확인<ul>
-<li>무작위 분할 시 시간상 인접한 frame이 train과 validation에 나뉠 수 있어 영상 마지막 20%도 별도로 평가함</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Validation 구성</th>
-<th style="text-align: right;">Top-1</th>
-<th style="text-align: right;">무작위 선택</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>무작위 20%</td>
-<td style="text-align: right;">31.0%</td>
-<td style="text-align: right;">14.3%</td>
-</tr>
-<tr>
-<td>영상 마지막 20%</td>
-<td style="text-align: right;">28.5%</td>
-<td style="text-align: right;">14.3%</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><a href="https://github.com/jelsk/GaussianTalker/blob/research-main/diagnostics/results/audio_to_geolip_k7_consistency/results_k7_consistency.json">진단 결과</a>에서 두 조건 모두 무작위 선택보다 높았으나 7개 상태를 구분하기에는 정확도가 낮았음<ul>
-<li>생성 영상의 음성 동기화 점수와는 별개의 지표임</li>
-<li>한 인물의 분류 결과만으로 입술 움직임이 평균으로 수렴한 원인을 특정하기 어려움</li>
-</ul>
-</li>
-<li>마지막으로 Gaussian feature를 Query로 두고 4개의 cross-attention으로 음성을 참조하도록 변경했으나 평균적인 입 움직임이 계속 관찰됨<ul>
-<li>해당 구조는 공개 저장소에 포함되지 않음</li>
-<li>기존 모델 대비 화질 및 동기화 지표는 별도 비교 필요</li>
-</ul>
-</li>
+<li><a href="/blog/mouth-state.html">음성 특징으로 입 모양 7가지를 구분한 실험</a></li>
+<li><a href="/blog/dgtalker.html">DGTalker와 비교한 입술·표정 분리 학습</a></li>
+<li><a href="https://github.com/jelsk/GaussianTalker/blob/research-main/stage2/model.py">속성별 Attention 구현</a></li>
+<li><a href="https://github.com/jelsk/GaussianTalker/blob/research-main/diagnostics/results/audio_to_geolip_k7_consistency/results_k7_consistency.json">입 모양 분류 결과 · ResFix</a></li>
 </ul>

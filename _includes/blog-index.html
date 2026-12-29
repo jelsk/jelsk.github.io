@@ -1,0 +1,11 @@
+<div id="blog-topics" role="group" aria-label="블로그 카테고리" hidden></div>
+<div id="post-list" class="blog-index">
+  {% for post in site.posts %}
+    <a class="post-preview" href="{{ post.url | relative_url }}">
+      <span class="entry-topic">{{ post.topic | default: '기타' | escape }}</span>
+      <strong>{{ post.title | escape }}</strong>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m' }}</time>
+    </a>
+  {% endfor %}
+</div>
+<script src="{{ '/assets/js/blog-topics.js' | relative_url }}" defer></script>

@@ -16,3 +16,12 @@
 /blog/dgtalker.html:
   path: jelsk/GaussianTalker/tree/research-main
   label: jelsk/GaussianTalker · research-main (비교 연구)
+/blog/adlip-attention.html:
+  path: jelsk/ADLip
+  label: jelsk/ADLip
+/blog/adlip-gradient.html:
+  path: jelsk/ADLip
+  label: jelsk/ADLip
+/blog/mouth-state.html:
+  path: jelsk/GaussianTalker/tree/research-main
+  label: jelsk/GaussianTalker · research-main

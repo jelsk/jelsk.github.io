@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="8" fill="#535da6"/>
   <g fill="#fff">
-    <circle cx="10" cy="7.5" r="2.6"/>
-    <circle cx="21" cy="7.5" r="2.6"/>
-    <path d="M7.5 13h5v9h-5zM18.5 13h5v8c0 5-3.5 7-9 7v-4.5c3 0 4-1 4-3z"/>
+    <circle cx="8" cy="8" r="2.5"/>
+    <path d="M5.75 13h4.5v13h-4.5zM14 6h4.5v8c1-1.25 2.4-1.8 4-1.8 3.2 0 5 2.1 5 5.8v8H23v-7.5c0-1.65-.7-2.45-2.1-2.45-1.5 0-2.4 1.1-2.4 2.95v7H14z"/>
   </g>
 </svg>
