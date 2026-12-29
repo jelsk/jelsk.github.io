@@ -11,7 +11,7 @@ description: 합성 데이터 기반 윤곽 추출 모델 경량화 및 scan 한
 - **목표** 스캔 한 장으로 도면 검색부터 공차 판정까지 자동화하고, 실측 대비 치수 오차를 0.030 mm 이내로 유지
 - **담당** 합성 데이터 생성, 단면 분할 모델 파인튜닝·경량화, CAD 검색·정렬 구현 및 공차 판정 결과 비교
 
-![단면 검사 순서](/assets/inspection/pipeline.svg)
+<figure class="paper-figure"><img src="/assets/inspection/pipeline.svg" width="760" height="330" alt="단면 윤곽 추출, CAD 검색과 수락 판정, 정렬, 공차 검사 순서"><figcaption>스캔 한 장으로 진행하는 단면 검사 과정. 도면을 수락한 경우에만 정렬과 공차 검사를 진행함</figcaption></figure>
 
 ## 단면의 경계 위치가 치수에 미치는 영향
 

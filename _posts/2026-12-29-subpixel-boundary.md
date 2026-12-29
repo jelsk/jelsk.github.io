@@ -15,11 +15,13 @@ links:
 
 ## 2. 픽셀 안에서 부품이 차지하는 비율을 정답으로 사용
 
-<figure><img src="/assets/inspection/seg_2_soft_label.png" alt="화소 안의 경계를 면적 비율로 표현한 가상 도형"><figcaption>경계가 걸친 pixel 내 단면 면적 비율을 GT로 사용한 예시(가상 도형)</figcaption></figure>
+<figure class="paper-figure"><img src="/assets/inspection/synth.svg" width="760" height="220" alt="같은 단면 도형에서 스캔 이미지와 픽셀별 면적 비율 정답을 만드는 과정"><figcaption>같은 도형에서 입력과 정답을 생성하고, 블러와 먼지 등은 입력에만 적용함</figcaption></figure>
 
 - 합성 도형 하나에서 스캔 이미지와 정답을 함께 만듦. 한 픽셀의 30%가 부품이면 정답도 0.3으로 둠
 - 모델 출력이 0.5를 지나는 위치를 소수점 단위로 구함
 - 한쪽으로 치우친 정도와 오차가 흩어진 정도를 분리하고, 모델 선택에는 경계 오차의 표준편차를 사용함
+
+<figure><img src="/assets/inspection/seg_2_soft_label.png" alt="화소 안의 경계를 면적 비율로 표현한 가상 도형"><figcaption>경계가 걸친 pixel 내 단면 면적 비율을 GT로 사용한 예시(가상 도형)</figcaption></figure>
 
 ## 3. 정답 형식을 바꾼 뒤의 차이
 
@@ -30,4 +32,4 @@ links:
 
 학습 데이터도 함께 다시 만들었으므로 감소 폭 전체를 정답 형식의 효과로 해석하기는 어려움.
 
-[합성 데이터 생성 과정](/assets/inspection/synth.svg) · [경량화 이후의 오차](/projects/finetuning-lightweight.html)
+[경량화 이후의 오차](/projects/finetuning-lightweight.html)

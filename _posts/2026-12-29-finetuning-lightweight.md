@@ -15,7 +15,7 @@ links:
 - A40에서 타일 한 장에 걸린 1.19초 중 backbone이 70%를 차지함(PyTorch FP32)
 - 기존 모델의 구조만 줄여서는 시간 단축에 한계가 있어 작은 모델을 따로 학습함
 
-<figure><img src="/assets/inspection/lightweight.svg" alt="전체 과정"><figcaption>파인튜닝 → 구조 축소 → 출력 증류 순서로 진행함</figcaption></figure>
+<figure class="paper-figure"><img src="/assets/inspection/lightweight.svg" width="760" height="130" alt="BiRefNet 파인튜닝과 구조 축소, U-Net 출력 증류 과정"><figcaption>파인튜닝 → 구조 축소 → 출력 증류 순서로 진행함</figcaption></figure>
 
 ## 2. 출력 확률맵으로 학습한 이유
 
@@ -34,5 +34,12 @@ links:
 
 - 경계 오차는 합성 검증 영상 100장, 추론 시간과 메모리는 RTX 4090 · TensorRT FP16 기준임
 - 실제 치수를 대조할 수 있는 스캔은 6장뿐이었음. 안쪽 모서리의 회색 영역까지 단면으로 잡는 경우를 확인해 학습 데이터와 후처리를 보완함
+
+### 배경 먼지로 인한 오검출
+
+- 합성 검증 이미지 100장 중 40장에서 단면과 떨어진 작은 영역이 검출됨. 합성할 때 넣은 먼지 위치와 대조해 보니 오검출 97개가 모두 먼지였음
+- 면적이 150 px² 미만인 영역을 제거하자 해당 오검출이 모두 사라졌고 경계 오차는 달라지지 않았음
+
+<figure><img src="/assets/inspection/seg_4_false_detection.png" alt="단면과 떨어진 배경 먼지를 제거하기 전과 후의 비교"><figcaption>면적을 기준으로 작은 영역을 제거한 예시(가상 이미지)</figcaption></figure>
 
 [TensorRT 변환 중 NaN이 발생한 과정](/blog/tensorrt-nan.html)

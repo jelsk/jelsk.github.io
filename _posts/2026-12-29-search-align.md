@@ -9,6 +9,8 @@ kind: 단면 검사 · 실험 기록
 links:
   - {title: "단면 검사 프로젝트", url: "/projects/inspection.html"}
 ---
+<figure class="paper-figure"><img src="/assets/inspection/pipeline.svg" width="760" height="330" alt="검색에서 구한 회전각과 이동량을 정렬 단계로 전달하는 과정"><figcaption>도면 후보를 겹칠 때 구한 회전각과 이동량을 마지막 ICP 정렬에 재사용함</figcaption></figure>
+
 ## 1. 도면의 작은 홈까지 비교
 
 - 실제 길이가 ±3% 이내인 후보 중 [임베딩 유사도](/blog/metric-learning.html) 상위 5개를 스캔에 겹침

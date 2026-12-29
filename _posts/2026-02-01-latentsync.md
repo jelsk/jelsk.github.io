@@ -32,9 +32,17 @@ links:
 
 ## 3. 발음과 입 모양을 직접 비교
 
+<figure><img src="/assets/blog/latentsync-framework.png" alt="LatentSync 전체 구조"><figcaption>전체 구조. 오른쪽 점선 안이 학습할 때만 쓰는 부분. 출처: Li et al., <a href="https://arxiv.org/abs/2412.09262v2">LatentSync</a> Figure 3, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+
 - LatentSync 논문의 HDTF 실험에서 SyncNet을 적용한 위치에 따라 동기화 점수(Sync_conf)가 달라졌음
     - 미적용 4.6 → latent에 적용 7.9 → 복원한 이미지에 적용 8.9
 - ADLip에서도 생성한 입술을 원래 얼굴에 합성하고 연속 16프레임과 음성을 SyncNet에 입력함
 - **ADLip의 LSE-C는 0.083에서 5.472로 증가함.** 앞선 입력 변경의 효과는 각각 분리해 측정하지 않았음
+
+### SyncNet 학습 안정성
+
+- LatentSync 논문에서는 SyncNet의 loss가 0.69 부근에서 더 줄지 않는 경우가 있었음. Batch size 1024, 연속 16프레임, embedding 차원 2048을 사용했을 때 안정적으로 수렴함
+
+<figure id="latentsync-stability" class="paper-figure" style="max-width:540px"><img src="/assets/figures/latentsync-stability.png" width="1210" height="768" alt="Wav2Lip SyncNet과 StableSyncNet의 학습 step별 loss 곡선"><figcaption><b><a href="https://arxiv.org/abs/2412.09262v2">LatentSync</a> · 발표 자료 19쪽</b>　동일 step에서 Wav2Lip SyncNet(파란색)과 StableSyncNet(주황색)의 loss 비교 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
 
 [ADLip 전체 실험 결과](/projects/adlip.html#캡스톤-실험-결과)
