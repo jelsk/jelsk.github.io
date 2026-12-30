@@ -1,7 +1,7 @@
 ---
 title: "TensorRT FP16 변환 후 출력 전체가 NaN이 된 경우"
-date: 2026-12-29 09:30:00 +0900
-period: "2026.12"
+date: 2026-11-29 09:30:00 +0900
+period: "2026.11"
 topic: Model Optimization
 description: "BiRefNet을 TensorRT로 변환하면서 정밀도 설정을 바꿔 정상 출력을 확인한 과정."
 kind: 단면 검사 · 실험 기록

@@ -1,7 +1,7 @@
 ---
 title: "Cross-Attention에서 Q·K gradient가 0이 된 이유"
-date: 2026-12-29 09:00:00 +0900
-period: "2026.12"
+date: 2026-03-29 09:00:00 +0900
+period: "2026.03"
 topic: Deep Learning
 description: "ADLip 학습 중 q_proj와 k_proj의 gradient가 동시에 0이 됨. 음성 토큰 수를 확인해 봤음."
 kind: ADLip · 실험 기록

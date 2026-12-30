@@ -99,3 +99,12 @@ th:first-child,td:first-child{text-align:left}
  .stack li+li{margin-top:3px}
  section:first-child h2{margin-top:16px}
 }
+
+@media print{
+ main section:last-child p{line-height:1.48;margin:6px 0}
+ main section:last-child .row{margin-top:8px}
+ main section:last-child .block{margin-top:9px;padding-top:9px}
+ main section:last-child figcaption,main section:last-child small{margin:4px 0 6px}
+ main section:last-child .block figure{width:85%;margin:auto}
+ main section:last-child nav{margin:7px 0}
+}

@@ -8,7 +8,7 @@ description: "2026년 1학기 캡스톤디자인 경진대회 장려상 · 팀�
 ---
 <h2 id="overview">프로젝트 개요</h2>
 <ul>
-  <li><strong>목표</strong> 립싱크 영상 생성에 드는 연산 비용을 줄이기 위해 생성 범위를 입술 주변 96×96 영역으로 한정함</li>
+  <li><strong>목표</strong> 립싱크 영상에서 매 프레임 얼굴 전체를 다시 생성하는 데 드는 연산 비용을 줄이기 위해 생성 범위를 입술 주변 96×96 영역으로 한정함</li>
   <li><strong>본인 담당</strong> HDTF 전처리, Generator 및 학습 파이프라인 설계·구현</li>
   <li><strong>팀 구성 · 4명</strong> 연구실 동료 1명은 SyncLT loss를 독립적으로 개발했고, 팀원 2명은 발표 자료와 문서 작성을 담당함</li>
 </ul>
@@ -25,7 +25,7 @@ description: "2026년 1학기 캡스톤디자인 경진대회 장려상 · 팀�
 </div>
 <h2 id="캡스톤-실험-결과">생성 결과와 음성 동기화 평가</h2>
 <figure id="adlip-generation" class="paper-figure" style="max-width:680px"><img src="/assets/figures/adlip-generation.png" width="1476" height="634" alt="연속 16 frame의 실제 입술과 두 reference에 따른 생성 결과 및 동일 구간의 확대 비교"><figcaption><b>성과공유회 포스터 · Figure 3</b>　동일 음성에 서로 다른 reference를 사용한 16 frame 생성 결과. 하단 왼쪽은 GT, 오른쪽은 PredA</figcaption></figure>
-<p><strong>LatentSync의 SyncNet을 적용한 뒤 LSE-C가 0.083에서 5.472로 증가함.</strong> 팀에서 비교한 네 설정 중 두 손실을 함께 쓴 경우 동기화 점수가 가장 높았음.</p>
+<p><strong>LatentSync의 SyncNet으로 학습한 ADLip의 LSE-C는 5.472였음.</strong> 동기화 손실의 기여도를 확인하기 위해 해당 손실을 제외한 경우와 동료가 개발한 SyncLT를 단독 또는 함께 적용한 경우를 비교함.</p>
 <table>
 <thead>
 <tr>
@@ -36,22 +36,22 @@ description: "2026년 1학기 캡스톤디자인 경진대회 장려상 · 팀�
 </thead>
 <tbody>
 <tr>
-<td>없음</td>
+<td>동기화 손실 제외 (비교 실험)</td>
 <td style="text-align: right;">0.083</td>
 <td style="text-align: right;">14.983</td>
 </tr>
 <tr>
-<td>LatentSync</td>
+<td>ADLip (LatentSync의 SyncNet)</td>
 <td style="text-align: right;">5.472</td>
 <td style="text-align: right;">9.071</td>
 </tr>
 <tr>
-<td>SyncLT</td>
+<td>SyncLT만 적용</td>
 <td style="text-align: right;">1.898</td>
 <td style="text-align: right;">12.146</td>
 </tr>
 <tr>
-<td><strong>LatentSync + SyncLT</strong></td>
+<td><strong>ADLip + SyncLT</strong></td>
 <td style="text-align: right;"><strong>5.966</strong></td>
 <td style="text-align: right;"><strong>8.583</strong></td>
 </tr>

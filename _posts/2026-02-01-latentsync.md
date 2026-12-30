@@ -37,7 +37,7 @@ links:
 - LatentSync 논문의 HDTF 실험에서 SyncNet을 적용한 위치에 따라 동기화 점수(Sync_conf)가 달라졌음
     - 미적용 4.6 → latent에 적용 7.9 → 복원한 이미지에 적용 8.9
 - ADLip에서도 생성한 입술을 원래 얼굴에 합성하고 연속 16프레임과 음성을 SyncNet에 입력함
-- **ADLip의 LSE-C는 0.083에서 5.472로 증가함.** 앞선 입력 변경의 효과는 각각 분리해 측정하지 않았음
+- **LatentSync의 SyncNet으로 학습한 ADLip의 LSE-C는 5.472였음.** 비교를 위해 동기화 손실을 제외하면 0.083이었음
 
 ### SyncNet 학습 안정성
 

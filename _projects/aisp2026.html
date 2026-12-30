@@ -10,9 +10,12 @@ description: "AISP 2026 논문, 제1저자. LSE-C(음성-입술 동기화) 5.787
 <h2 id="overview">연구 개요</h2>
 <ul>
 <li><strong>Baseline</strong>　GaussianTalker는 음성에 따라 얼굴을 구성하는 3D Gaussian의 위치와 형태를 바꿔 발화 영상을 생성함</li>
-<li><strong>문제</strong>　각 프레임을 원본과 비슷하게 복원해도 발음에 맞춰 입이 열리고 닫히는 시점까지 맞추기 어려웠음
-<ul><li>Lip-sync를 개선하기 위해 SyncNet loss를 추가하자 연속된 프레임에서 입 주변이 떨리는 현상이 커졌음</li></ul></li>
-<li><strong>목표</strong>　발음에 필요한 입 모양 변화는 유지하면서 원본보다 과도하게 움직이는 부분을 줄이고자 함</li>
+<li><strong>연구 동기</strong>　MuseTalk, LatentSync 등 립싱크 모델을 살펴보면서 GaussianTalker가 발음에 맞춰 입을 여닫는 시점을 놓치는 경우에 주목했음</li>
+<li><strong>목표</strong>　음성과 입 모양의 동기화를 개선하고 프레임 사이의 떨림을 줄이고자 함
+<ul>
+<li><strong>SyncNet loss</strong>　기존 Reconstruction loss는 생성한 프레임과 원본을 비교함. 음성을 입력으로 사용하지만 해당 발음과 입 모양이 맞는지 직접 평가하는 항이 없어 추가함</li>
+<li><strong>Temporal loss</strong>　각 프레임을 따로 복원하면 프레임 사이의 변화량을 제약하기 어려움. 이로 인해 입 주변이 떨릴 수 있다고 판단해 원본 영상의 움직임을 기준으로 제약을 추가함</li>
+</ul></li>
 </ul>
 <h2 id="진행-내용">Cross-Attention에 LoRA를 적용한 이유</h2>
 <ul>

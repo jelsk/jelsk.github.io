@@ -1,7 +1,7 @@
 ---
 title: "치수 측정을 위한 BiRefNet 파인튜닝과 U-Net 경량화"
-date: 2026-12-29 09:20:00 +0900
-period: "2026.12"
+date: 2026-11-29 09:20:00 +0900
+period: "2026.11"
 topic: Model Optimization
 permalink: /projects/finetuning-lightweight.html
 description: "단면의 경계를 유지하면서 추론 시간을 줄이기 위해 BiRefNet의 출력을 0.13M U-Net에 증류함."

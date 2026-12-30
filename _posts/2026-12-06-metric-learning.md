@@ -3,8 +3,8 @@ topic: Computer Vision
 title: "Metric Learning을 활용한 유사 CAD 도면의 정답 판별 기준"
 description: "도면 목록에서 정답만 뺐을 때, 비슷한 도면을 잘못 수락한 비율이 20.9%였음."
 kind: 스터디 · Metric Learning과 Open-set Recognition
-period: "2026.11"
-date: 2026-11-06 12:00:00 +0900
+period: "2026.12"
+date: 2026-12-06 12:00:00 +0900
 ---
 ## 1. 작은 홈 하나로 달라지는 정답
 
